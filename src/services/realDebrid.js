@@ -1,11 +1,17 @@
 import axios from 'axios';
 
 const RD_API_BASE = 'https://api.real-debrid.com/rest/1.0';
+const RD_API_KEY = 'LYWAV2AOL742Q4D7K6OY3VSH32VYUNBVNUYBMHZCSZKUHBTVWS6A';
 
 class RealDebridService {
   constructor() {
-    this.apiKey = null;
-    this.api = null;
+    this.apiKey = RD_API_KEY;
+    this.api = axios.create({
+      baseURL: RD_API_BASE,
+      headers: {
+        Authorization: `Bearer ${RD_API_KEY}`,
+      },
+    });
   }
 
   // Set API key

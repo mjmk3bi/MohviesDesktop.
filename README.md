@@ -35,9 +35,17 @@ A super fast and clean desktop movie streaming application built with Electron, 
    - Download at full speed
    - High-quality direct links
 
-## 📋 Prerequisites
+## 🎉 Ready to Use!
 
-Before running this app, you'll need:
+This app comes **pre-configured** with API keys and is ready to use immediately! Just install and run.
+
+### Optional: VLC Player (Recommended)
+- Install [VLC](https://www.videolan.org/vlc/) for the best playback experience
+- Without VLC, you can still download movies or stream in your browser
+
+### If You Want to Use Your Own API Keys
+
+You can optionally configure your own:
 
 1. **TMDB API Key** (Free)
    - Sign up at [TMDB](https://www.themoviedb.org/)
@@ -47,8 +55,7 @@ Before running this app, you'll need:
    - Sign up at [Real-Debrid](https://real-debrid.com/)
    - Get your API token from [Real-Debrid API](https://real-debrid.com/apitoken)
 
-3. **VLC or MPV Player** (Optional but recommended)
-   - Install [VLC](https://www.videolan.org/vlc/) for best playback experience
+3. Enter them in Settings (⚙️ icon) within the app
 
 ## 🛠️ Installation
 
@@ -84,11 +91,15 @@ npm run electron:build
 
 ## ⚙️ Configuration
 
-On first launch:
+**The app is pre-configured and ready to use!** No setup required.
 
-1. Click the **Settings** icon (gear icon in top right)
-2. Enter your **TMDB API Key**
-3. Enter your **Real-Debrid API Token**
+### Optional: Use Your Own API Keys
+
+If you want to use your own API keys:
+
+1. Click the **Settings** icon (⚙️ in top right)
+2. Enter your **TMDB API Key** (optional)
+3. Enter your **Real-Debrid API Token** (optional)
 4. Click **Save Settings**
 
 Your API keys are stored locally and never shared.

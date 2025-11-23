@@ -35,13 +35,32 @@ const MovieDetails = ({ movie, onClose }) => {
   };
 
   const handleStreamSelect = async (stream) => {
-    if (!realDebrid.isConfigured()) {
-      alert('Please configure your Real-Debrid API key in settings first!');
-      return;
-    }
-
     try {
       setProcessingStream(stream.infoHash);
+
+      // If stream has a direct RD link, use it immediately
+      if (stream.isDirectLink && stream.magnetUri) {
+        // Direct RD link from Torrentio
+        const filename = stream.title.split('\n')[0] || 'movie.mp4';
+        setStreamLink({
+          success: true,
+          link: stream.magnetUri,
+          filename: filename,
+          filesize: stream.size,
+          cached: true,
+          isDirect: true,
+        });
+        setProcessingStream(null);
+        return;
+      }
+
+      // Otherwise, process through RD API
+      if (!realDebrid.isConfigured()) {
+        alert('Please configure your Real-Debrid API key in settings first!');
+        setProcessingStream(null);
+        return;
+      }
+
       const result = await realDebrid.processStream(stream.magnetUri, stream.infoHash);
       setStreamLink(result);
       setProcessingStream(null);

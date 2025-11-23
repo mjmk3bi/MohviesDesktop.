@@ -1,17 +1,20 @@
 import axios from 'axios';
 
+// Torrentio with Real-Debrid configuration
+const TORRENTIO_CONFIG = 'providers=yts,eztv,rarbg,1337x,thepiratebay,kickasstorrents,torrentgalaxy,magnetdl,horriblesubs,nyaasi,tokyotosho,anidex%7Crealdebrid=LYWAV2AOL742Q4D7K6OY3VSH32VYUNBVNUYBMHZCSZKUHBTVWS6A';
 const TORRENTIO_BASE_URL = 'https://torrentio.strem.fun';
 
 class TorrentioService {
   constructor() {
     this.baseUrl = TORRENTIO_BASE_URL;
+    this.config = TORRENTIO_CONFIG;
   }
 
   // Get available streams for a movie using IMDB ID
   async getStreams(imdbId, type = 'movie') {
     try {
-      // Torrentio endpoint format: /sort=qualitysize|qualityfilter=other,scenegroup/stream/{type}/{imdb_id}.json
-      const endpoint = `${this.baseUrl}/sort=qualitysize/stream/${type}/${imdbId}.json`;
+      // Torrentio endpoint with Real-Debrid enabled
+      const endpoint = `${this.baseUrl}/${this.config}/stream/${type}/${imdbId}.json`;
 
       const response = await axios.get(endpoint, {
         timeout: 10000,
@@ -33,7 +36,15 @@ class TorrentioService {
     return streams.map(stream => {
       const title = stream.title || stream.name || '';
       const infoHash = stream.infoHash;
+
+      // Check if this is a direct RD link (from RD-configured Torrentio)
+      const isDirectLink = stream.url && (
+        stream.url.includes('real-debrid.com') ||
+        stream.url.startsWith('http')
+      );
+
       const magnetUri = stream.url || `magnet:?xt=urn:btih:${infoHash}`;
+      const externalUrl = stream.externalUrl || null;
 
       // Parse quality, size, and seeders from title
       const qualityMatch = title.match(/\b(2160p|4K|1080p|720p|480p)\b/i);
@@ -49,6 +60,8 @@ class TorrentioService {
         source: sourceMatch ? sourceMatch[1].trim() : 'Unknown',
         magnetUri: magnetUri,
         infoHash: infoHash,
+        isDirectLink: isDirectLink,
+        externalUrl: externalUrl,
         raw: stream,
       };
     }).sort((a, b) => {

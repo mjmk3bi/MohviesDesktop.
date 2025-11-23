@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const TMDB_API_KEY = 'YOUR_TMDB_API_KEY'; // Users will need to add their own key
+const TMDB_API_KEY = '68f6ca2ad2e3a9cd0a3de8ad0815a512';
 const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
 const TMDB_IMAGE_BASE = 'https://image.tmdb.org/t/p';
 

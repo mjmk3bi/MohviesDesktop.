@@ -20,7 +20,8 @@ function App() {
     // Initialize with trending movies
     loadTrending();
 
-    // Load saved API keys
+    // Real-Debrid API key is pre-configured in the service
+    // But also check localStorage for custom keys
     const rdKey = localStorage.getItem('rd_api_key');
     if (rdKey) {
       realDebrid.setApiKey(rdKey);
