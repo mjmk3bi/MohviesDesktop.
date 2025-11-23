@@ -24,12 +24,25 @@ function createWindow() {
   });
 
   // Load the app
-  if (process.env.VITE_DEV_SERVER_URL) {
-    mainWindow.loadURL(process.env.VITE_DEV_SERVER_URL);
+  const devServerURL = process.env.VITE_DEV_SERVER_URL;
+
+  if (devServerURL) {
+    console.log('Loading from dev server:', devServerURL);
+    mainWindow.loadURL(devServerURL);
     mainWindow.webContents.openDevTools();
   } else {
-    mainWindow.loadFile(path.join(__dirname, '../dist/index.html'));
+    const distPath = path.join(__dirname, '../dist/index.html');
+    console.log('Loading from dist:', distPath);
+    mainWindow.loadFile(distPath);
   }
+
+  // Handle load failures
+  mainWindow.webContents.on('did-fail-load', (event, errorCode, errorDescription) => {
+    console.error('Failed to load:', errorDescription);
+    if (!devServerURL) {
+      console.error('Dist folder might not exist. Run "npm run build" first or use "npm run electron:dev" for development.');
+    }
+  });
 
   mainWindow.once('ready-to-show', () => {
     mainWindow.show();
