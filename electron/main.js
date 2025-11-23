@@ -24,23 +24,28 @@ function createWindow() {
   });
 
   // Load the app
-  const devServerURL = process.env.VITE_DEV_SERVER_URL;
+  // Check if we're in development mode (app is not packaged)
+  const isDev = !app.isPackaged;
+  const devServerURL = process.env.VITE_DEV_SERVER_URL || 'http://localhost:5173';
 
-  if (devServerURL) {
-    console.log('Loading from dev server:', devServerURL);
+  if (isDev) {
+    console.log('Development mode - Loading from dev server:', devServerURL);
     mainWindow.loadURL(devServerURL);
     mainWindow.webContents.openDevTools();
   } else {
     const distPath = path.join(__dirname, '../dist/index.html');
-    console.log('Loading from dist:', distPath);
+    console.log('Production mode - Loading from dist:', distPath);
     mainWindow.loadFile(distPath);
   }
 
   // Handle load failures
   mainWindow.webContents.on('did-fail-load', (event, errorCode, errorDescription) => {
     console.error('Failed to load:', errorDescription);
-    if (!devServerURL) {
-      console.error('Dist folder might not exist. Run "npm run build" first or use "npm run electron:dev" for development.');
+    if (isDev) {
+      console.error('Make sure Vite dev server is running on http://localhost:5173');
+      console.error('Run "npm run electron:dev" instead of running electron directly.');
+    } else {
+      console.error('Dist folder might not exist. Run "npm run build" first.');
     }
   });
 
